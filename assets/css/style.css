@@ -706,20 +706,20 @@ footer {
     grid-template-columns:96px 1fr;
     align-items:center;
     gap:16px;
-    padding:16px 8px;
-    margin:0 -8px;
+    box-sizing:border-box;
+    min-height:80px;
+    padding:16px;
+    margin:0 -16px;
     border-bottom:1px solid var(--border-color);
     border-radius:8px;
     font-size:14px;
+    line-height:1.5;
     transition:background-color .2s,color .2s;
 }
 
-.press-list a:hover {
+.press-list a:hover,
+.press-list a:active {
     background:var(--card-bg);
-}
-
-.press-list li:first-child a {
-    padding-top:0;
 }
 
 .press-list time {
@@ -729,7 +729,9 @@ footer {
 
 .press-list small {
     display:block;
+    margin-top:4px;
     font-size:12px;
+    line-height:1.5;
     color:var(--text-muted);
 }
 
