@@ -263,20 +263,21 @@ nav a[aria-current="page"]:after {
 
 .intro-links {
     display:flex;
-    gap:27px;
+    gap:24px;
     flex-wrap:wrap;
-    margin-top:27px;
+    margin-top:24px;
 }
 
 .intro-links a {
     font-size:12px;
     font-weight:700;
     border-bottom:1px solid var(--border-color);
-    padding-bottom:5px;
+    padding-bottom:4px;
+    transition:border-color .2s,color .2s;
 }
 
-.intro-links span {
-    margin-left:10px;
+.intro-links a:hover {
+    border-bottom-color:currentColor;
 }
 
 .creator-portrait {
@@ -325,12 +326,13 @@ nav a[aria-current="page"]:after {
     display:inline-block;
     font-size:13px;
     font-weight:700;
-    padding-bottom:7px;
+    padding-bottom:4px;
     border-bottom:1px solid #9cae92;
+    transition:border-color .2s,color .2s;
 }
 
-.text-link span {
-    margin-left:14px;
+.text-link:hover {
+    border-bottom-color:currentColor;
 }
 
 .works-grid {
@@ -391,21 +393,15 @@ nav a[aria-current="page"]:after {
 }
 
 .work-caption h3 {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
     font-size:25px;
-    margin:7px 0 8px;
+    margin:8px 0;
     letter-spacing:-.035em;
 }
 
-.work-caption h3 span {
-    font-size:22px;
-    transition:transform .2s;
-}
-
-.work-link:hover h3 span {
-    transform:translate(2px,-2px);
+.work-link:hover h3,.card-link:hover .card-title {
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:4px;
 }
 
 .work-caption>p:last-child {
@@ -588,14 +584,7 @@ footer {
 .card-title {
     font-size:19px;
     line-height:1.5;
-    margin:6px 0 8px;
-    display:flex;
-    gap:10px;
-    justify-content:space-between;
-}
-
-.card-title span {
-    flex-shrink:0;
+    margin:8px 0;
 }
 
 .card-kicker {
@@ -714,12 +703,19 @@ footer {
 
 .press-list a {
     display:grid;
-    grid-template-columns:100px 1fr 20px;
+    grid-template-columns:96px 1fr;
     align-items:center;
-    gap:20px;
-    padding:16px 0;
+    gap:16px;
+    padding:16px 8px;
+    margin:0 -8px;
     border-bottom:1px solid var(--border-color);
+    border-radius:8px;
     font-size:14px;
+    transition:background-color .2s,color .2s;
+}
+
+.press-list a:hover {
+    background:var(--card-bg);
 }
 
 .press-list li:first-child a {
@@ -997,9 +993,6 @@ footer {
     .text-link {
         font-size:11px;
     }
-    .text-link span {
-        margin-left:5px;
-    }
     .works-grid {
         gap:30px;
         grid-template-columns:1fr;
@@ -1112,8 +1105,8 @@ footer {
         font-size:12px;
     }
     .press-list a {
-        grid-template-columns:78px 1fr 16px;
-        gap:10px;
+        grid-template-columns:80px 1fr;
+        gap:12px;
         font-size:13px;
     }
     .press-list time {
